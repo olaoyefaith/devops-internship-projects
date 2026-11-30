@@ -80,6 +80,12 @@ volumes:
 **Configuration caveat:** Environment variable names supported by inbound-agent image versions may differ. Validate the image's documented entrypoint parameters and your actual Compose file. In the lab, agents were started using inbound-agent command arguments including controller URL, WebSocket mode, node name, secret, and work directory. Do not paste real node secrets into documentation or source control.
 
 
+
+The Jenkins controller is running and accessible through the web interface.
+
+![Jenkins Dashboard](../images\project-1\01-jenkins-dashboard.png)
+
+
 ## 3. Jenkins controller
 The controller stores Jenkins configuration and orchestrates jobs; it should not execute builds in this lab. The named volume `jenkins_home` persists configuration across container recreation.
 
@@ -120,6 +126,12 @@ java -version
 gradle --version
 ```
 
+### Evidence — Build Agent Connected
+
+The build-agent node is registered in Jenkins and is online and available to execute pipeline stages assigned to the build label.
+
+![Build Agent Online](../images\project-1\02-build-agent-online.png.png)
+
 ## 6. Create Docker Agent node
 Create another permanent Jenkins node:
 - Name: `docker-agent`
@@ -130,7 +142,11 @@ Create another permanent Jenkins node:
 - WebSocket connection enabled
 
 This agent is built separately because its responsibility is Docker operations, not Java builds.
+### Evidence — Docker Agent Connected
 
+The docker-agent node is connected to Jenkins and is available to execute Docker-related pipeline stages.
+
+![Docker Agent Online](../images/project-1/03-docker-agent-online.png.png)
 
 ## 7. Docker Agent CLI and socket
 Docker CLI and Docker Engine are different components:
@@ -170,12 +186,24 @@ sudo docker exec -it internship-docker-agent docker info
 ```
 If the CLI errors about missing shared libraries, inspect it on the Ubuntu host (`ldd /usr/bin/docker`) and inside the agent. Copying binaries between different Linux distributions can be fragile; use a compatible image/package route or a static CLI build if needed.
 
+### Evidence — Docker Compose Services
+
+Docker Compose is used to manage the Jenkins controller and its agent containers.
+
+![Docker Compose Services](../images\project-1\04-docker-compose-services.png.png)
+
 ## 8. Connect and verify agents
 Confirm both nodes show **Online** in Jenkins. Check agent logs:
 ```bash
 sudo docker logs --tail 100 internship-build-agent
 sudo docker logs --tail 100 internship-docker-agent
 ```
+### Evidence — Custom Docker Agent Image
+
+A custom image was built for the Docker Agent to provide the required Docker CLI functionality.
+
+![Custom Docker Agent Image](../images\project-1\05-docker-agent-image-build.png.png)
+
 Run a simple pipeline to prove label scheduling:
 ```groovy
 pipeline {
@@ -202,6 +230,17 @@ pipeline {
 ```
 **Checkpoint:** Both agents are online, build tools work on `build-agent`, and Docker CLI plus Engine access work on `docker-agent`.
 
+### Evidence — Docker CLI Inside the Agent
+
+The Docker CLI is installed and accessible inside the Docker Agent container.
+
+![Docker CLI Version Inside Agent](../images\project-1\06-agent-docker-version.png.png)
+
+### Evidence — Docker Engine Connectivity
+
+The Docker Agent can communicate with the Docker Engine through the mounted Docker socket.
+
+![Docker Info From Agent](../images\project-1\07-agent-docker-info.png.png)
 
 ## 9. Useful operations
 ```bash
