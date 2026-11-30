@@ -30,13 +30,13 @@ cd 02-java-gradle
 
 The Java Gradle application source code and CI/CD configuration are maintained in GitHub.
 
-![Java Gradle GitHub Repository](../images\project-2\01-github-repository.png.png)
+![Java Gradle GitHub Repository](../images/project-2/01-github-repository.png.png)
 
 ### Evidence — Jenkins Pipeline Execution
 
 The Jenkins pipeline executes the configured stages to build, test, package, and deploy the application.
 
-![Jenkins Pipeline Stages](../images\project-2\02-jenkins-pipeline-stages.png.png)
+![Jenkins Pipeline Stages](../images/project-2/02-jenkins-pipeline-stages.png.png)
 
 Review the source and build configuration. The application in this lab uses Java 21 and Gradle 8.14.3. If using a different application, adapt the JAR name, runtime port, health URL, and Docker build context.
 
@@ -58,13 +58,13 @@ gradle jar
 
 The Java application is compiled, tested, and packaged using Gradle.
 
-![Gradle Build Success](../images\project-2\03-gradle-build-success.png.png)
+![Gradle Build Success](../images/project-2/03-gradle-build-success.png.png)
 
 ### Evidence — JUnit Test Results
 
 Jenkins publishes the automated test results generated during the Gradle build.
 
-![JUnit Test Results](../images\project-2\04-junit-test-results.png.png)
+![JUnit Test Results](../images/project-2/04-junit-test-results.png.png)
 A CI build should fail when tests fail; it should not proceed to deploy a broken build.
 
 ## 3. Verify the app locally on the Build Agent
@@ -105,13 +105,13 @@ sudo docker logs --tail 100 inventory-web
 
 The inventory application is packaged into a Docker image as part of the deployment workflow.
 
-![Inventory Docker Image](../images\project-2\05-docker-image.png.png)
+![Inventory Docker Image](../images/project-2/05-docker-image.png.png)
 
 ### Evidence — Inventory Application Container
 
 The inventory-web container is running on the Docker host.
 
-![Inventory Container Running](../images\project-2\06-inventory-container-running.png.png)
+![Inventory Container Running](../images/project-2/06-inventory-container-running.png.png)
 
 Verify endpoints (assuming the app exposes these paths):
 ```bash
@@ -123,13 +123,13 @@ curl -i http://localhost:8080/api/products
 
 The deployed application responds successfully to its health endpoint.
 
-![Inventory Health Check](../images\project-2\07-health-check.png.png)
+![Inventory Health Check](../images/project-2/07-health-check.png.png)
 
 ### Evidence — Inventory Application Response
 
 The deployed inventory application is accessible and responds to HTTP requests.
 
-![Inventory Application Response](../images\project-2\08-application-response.png.png)
+![Inventory Application Response](../images/project-2/08-application-response.png.png)
 
 If you get a connection failure, check container state, port mapping, logs, and whether the application binds to `0.0.0.0` rather than only loopback inside the container.
 
@@ -227,7 +227,7 @@ Open the build's Console Output. Verify:
 
 The Jenkins pipeline assigns the build and testing workload to the Build Agent.
 
-![Jenkinsfile Build and Test](../images\project-2\14a-jenkinsfile-build-test.png.png)
+![Jenkinsfile Build and Test](../images/project-2/14a-jenkinsfile-build-test.png.png)
 Do not skip a failed stage; investigate it before proceeding.
 
 ## 8. Commit/push-driven execution
@@ -244,7 +244,7 @@ Use a real changed file; Git does not create a commit for an empty change unless
 
 The container logs provide visibility into application startup and runtime behavior.
 
-![Application Container Logs](../images\project-2\09-application-container-logs.png.png)
+![Application Container Logs](../images/project-2/09-application-container-logs.png.png)
 
 ## 9. Verify deployment
 On the Ubuntu VM:

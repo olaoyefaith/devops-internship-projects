@@ -83,7 +83,7 @@ volumes:
 
 The Jenkins controller is running and accessible through the web interface.
 
-![Jenkins Dashboard](../images\project-1\01-jenkins-dashboard.png)
+![Jenkins Dashboard](../images/project-1/01-jenkins-dashboard.png)
 
 
 ## 3. Jenkins controller
@@ -130,7 +130,7 @@ gradle --version
 
 The build-agent node is registered in Jenkins and is online and available to execute pipeline stages assigned to the build label.
 
-![Build Agent Online](../images\project-1\02-build-agent-online.png.png)
+![Build Agent Online](../images/project-1/02-build-agent-online.png.png)
 
 ## 6. Create Docker Agent node
 Create another permanent Jenkins node:
@@ -190,7 +190,7 @@ If the CLI errors about missing shared libraries, inspect it on the Ubuntu host 
 
 Docker Compose is used to manage the Jenkins controller and its agent containers.
 
-![Docker Compose Services](../images\project-1\04-docker-compose-services.png.png)
+![Docker Compose Services](../images/project-1/04-docker-compose-services.png.png)
 
 ## 8. Connect and verify agents
 Confirm both nodes show **Online** in Jenkins. Check agent logs:
@@ -202,7 +202,7 @@ sudo docker logs --tail 100 internship-docker-agent
 
 A custom image was built for the Docker Agent to provide the required Docker CLI functionality.
 
-![Custom Docker Agent Image](../images\project-1\05-docker-agent-image-build.png.png)
+![Custom Docker Agent Image](../images/project-1/05-docker-agent-image-build.png.png)
 
 Run a simple pipeline to prove label scheduling:
 ```groovy
@@ -234,13 +234,13 @@ pipeline {
 
 The Docker CLI is installed and accessible inside the Docker Agent container.
 
-![Docker CLI Version Inside Agent](../images\project-1\06-agent-docker-version.png.png)
+![Docker CLI Version Inside Agent](../images/project-1/06-agent-docker-version.png.png)
 
 ### Evidence — Docker Engine Connectivity
 
 The Docker Agent can communicate with the Docker Engine through the mounted Docker socket.
 
-![Docker Info From Agent](../images\project-1\07-agent-docker-info.png.png)
+![Docker Info From Agent](../images/project-1/07-agent-docker-info.png.png)
 
 ## 9. Useful operations
 ```bash
